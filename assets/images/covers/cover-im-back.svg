@@ -1,0 +1,193 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <!-- 天空渐变 -->
+    <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1a1a2e"/>
+      <stop offset="35%" stop-color="#16213e"/>
+      <stop offset="65%" stop-color="#0f3460"/>
+      <stop offset="100%" stop-color="#e94560"/>
+    </linearGradient>
+    <!-- 太阳光晕 -->
+    <radialGradient id="sunGlow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0%" stop-color="#ffd460" stop-opacity="1"/>
+      <stop offset="40%" stop-color="#ffb347" stop-opacity="0.6"/>
+      <stop offset="100%" stop-color="#e94560" stop-opacity="0"/>
+    </radialGradient>
+    <!-- 地面渐变 -->
+    <linearGradient id="groundGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2d1b4e"/>
+      <stop offset="100%" stop-color="#1a0a2e"/>
+    </linearGradient>
+    <!-- 水面渐变 -->
+    <linearGradient id="waterGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0f3460" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#1a1a2e" stop-opacity="0.9"/>
+    </linearGradient>
+    <!-- 光晕滤镜 -->
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="8" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="softGlow">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- 天空背景 -->
+  <rect width="1200" height="630" fill="url(#skyGrad)"/>
+
+  <!-- 星星 -->
+  <g fill="#ffffff" opacity="0.6">
+    <circle cx="120" cy="60" r="1.5"/>
+    <circle cx="250" cy="45" r="1"/>
+    <circle cx="380" cy="80" r="1.5"/>
+    <circle cx="520" cy="35" r="1"/>
+    <circle cx="700" cy="55" r="1.5"/>
+    <circle cx="850" cy="40" r="1"/>
+    <circle cx="980" cy="70" r="1.5"/>
+    <circle cx="1080" cy="50" r="1"/>
+    <circle cx="150" cy="130" r="1"/>
+    <circle cx="450" cy="110" r="1"/>
+    <circle cx="800" cy="100" r="1"/>
+    <circle cx="1050" cy="120" r="1"/>
+    <circle cx="300" cy="150" r="0.8"/>
+    <circle cx="620" cy="90" r="0.8"/>
+    <circle cx="900" cy="140" r="0.8"/>
+  </g>
+
+  <!-- 太阳光晕 -->
+  <circle cx="600" cy="380" r="250" fill="url(#sunGlow)" opacity="0.7"/>
+
+  <!-- 太阳 -->
+  <circle cx="600" cy="380" r="55" fill="#ffd460" filter="url(#glow)" opacity="0.95"/>
+  <circle cx="600" cy="380" r="40" fill="#ffe066"/>
+
+  <!-- 远山 -->
+  <path d="M0 420 Q100 340 200 390 Q300 310 420 380 Q500 340 600 370 Q700 330 800 380 Q900 340 1000 390 Q1100 350 1200 400 L1200 630 L0 630 Z" 
+        fill="#2d1b4e" opacity="0.6"/>
+
+  <!-- 水面 -->
+  <rect x="0" y="410" width="1200" height="220" fill="url(#waterGrad)"/>
+
+  <!-- 水面倒影 -->
+  <g opacity="0.3">
+    <ellipse cx="600" cy="440" rx="80" ry="8" fill="#ffd460"/>
+    <ellipse cx="600" cy="460" rx="50" ry="5" fill="#ffd460"/>
+    <ellipse cx="600" cy="480" rx="30" ry="3" fill="#ffd460"/>
+    <ellipse cx="600" cy="500" rx="15" ry="2" fill="#ffd460"/>
+  </g>
+
+  <!-- 水面波纹 -->
+  <g stroke="#ffd460" stroke-opacity="0.15" fill="none" stroke-width="1">
+    <path d="M300 450 Q350 445 400 450 Q450 455 500 450"/>
+    <path d="M700 470 Q750 465 800 470 Q850 475 900 470"/>
+    <path d="M400 500 Q450 495 500 500 Q550 505 600 500"/>
+    <path d="M650 520 Q700 515 750 520 Q800 525 850 520"/>
+  </g>
+
+  <!-- 归鸟 - 一群大雁归来 -->
+  <g fill="none" stroke="#1a1a2e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <!-- 领头鸟 -->
+    <g transform="translate(480, 200)">
+      <path d="M0 0 Q-12 -12 -25 -5" fill="none"/>
+      <path d="M0 0 Q12 -12 25 -5" fill="none"/>
+      <path d="M0 0 Q-5 8 -8 12" fill="none"/>
+    </g>
+    <!-- 第二排 -->
+    <g transform="translate(530, 230)">
+      <path d="M0 0 Q-10 -10 -20 -4" fill="none"/>
+      <path d="M0 0 Q10 -10 20 -4" fill="none"/>
+      <path d="M0 0 Q-4 7 -6 10" fill="none"/>
+    </g>
+    <g transform="translate(430, 235)">
+      <path d="M0 0 Q-10 -10 -20 -4" fill="none"/>
+      <path d="M0 0 Q10 -10 20 -4" fill="none"/>
+      <path d="M0 0 Q-4 7 -6 10" fill="none"/>
+    </g>
+    <!-- 第三排 -->
+    <g transform="translate(560, 260)">
+      <path d="M0 0 Q-8 -8 -16 -3" fill="none"/>
+      <path d="M0 0 Q8 -8 16 -3" fill="none"/>
+      <path d="M0 0 Q-3 5 -5 8" fill="none"/>
+    </g>
+    <g transform="translate(400, 265)">
+      <path d="M0 0 Q-8 -8 -16 -3" fill="none"/>
+      <path d="M0 0 Q8 -8 16 -3" fill="none"/>
+      <path d="M0 0 Q-3 5 -5 8" fill="none"/>
+    </g>
+    <!-- 远处的小鸟 -->
+    <g transform="translate(620, 180)" opacity="0.5" stroke-width="2">
+      <path d="M0 0 Q-6 -6 -12 -3" fill="none"/>
+      <path d="M0 0 Q6 -6 12 -3" fill="none"/>
+    </g>
+    <g transform="translate(650, 210)" opacity="0.4" stroke-width="1.8">
+      <path d="M0 0 Q-5 -5 -10 -2" fill="none"/>
+      <path d="M0 0 Q5 -5 10 -2" fill="none"/>
+    </g>
+  </g>
+
+  <!-- 岸边剪影 -->
+  <path d="M0 520 Q200 480 400 510 Q600 530 800 500 Q1000 470 1200 520 L1200 630 L0 630 Z" 
+        fill="#1a0a2e"/>
+
+  <!-- 岸边树木剪影 -->
+  <g fill="#1a0a2e">
+    <path d="M50 520 L60 460 L55 460 L70 400 L65 400 L80 340 L95 400 L90 400 L105 460 L100 460 L110 520 Z"/>
+    <path d="M150 510 L158 470 L154 470 L165 430 L161 430 L172 390 L183 430 L179 430 L190 470 L186 470 L194 510 Z"/>
+    <path d="M1050 500 L1060 450 L1055 450 L1068 400 L1063 400 L1075 350 L1087 400 L1082 400 L1095 450 L1090 450 L1100 500 Z"/>
+    <path d="M1130 510 L1138 470 L1134 470 L1145 430 L1141 430 L1152 390 L1163 430 L1159 430 L1170 470 L1166 470 L1174 510 Z"/>
+  </g>
+
+  <!-- 人物剪影 - 站在岸边张开双臂 -->
+  <g fill="#0d0515" transform="translate(600, 460)">
+    <!-- 身体 -->
+    <ellipse cx="0" cy="20" rx="12" ry="25"/>
+    <!-- 头 -->
+    <circle cx="0" cy="-12" r="10"/>
+    <!-- 左臂张开 -->
+    <path d="M-8 5 Q-30 -10 -45 -15" stroke="#0d0515" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <!-- 右臂张开 -->
+    <path d="M8 5 Q30 -10 45 -15" stroke="#0d0515" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <!-- 腿 -->
+    <path d="M-5 40 L-10 70" stroke="#0d0515" stroke-width="6" fill="none" stroke-linecap="round"/>
+    <path d="M5 40 L10 70" stroke="#0d0515" stroke-width="6" fill="none" stroke-linecap="round"/>
+  </g>
+
+  <!-- 人物脚下的光 -->
+  <ellipse cx="600" cy="535" rx="50" ry="5" fill="#ffd460" opacity="0.15"/>
+
+  <!-- 飘散的光点 - 象征新的开始 -->
+  <g fill="#ffd460" opacity="0.7">
+    <circle cx="550" cy="420" r="2" filter="url(#softGlow)">
+      <animate attributeName="cy" values="420;380;420" dur="4s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.7;0.2;0.7" dur="4s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="650" cy="400" r="2.5" filter="url(#softGlow)">
+      <animate attributeName="cy" values="400;360;400" dur="3.5s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.7;0.2;0.7" dur="3.5s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="580" cy="370" r="1.5" filter="url(#softGlow)">
+      <animate attributeName="cy" values="370;340;370" dur="5s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.6;0.1;0.6" dur="5s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="630" cy="350" r="2" filter="url(#softGlow)">
+      <animate attributeName="cy" values="350;310;350" dur="4.5s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.8;0.2;0.8" dur="4.5s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="520" cy="390" r="1.8" filter="url(#softGlow)">
+      <animate attributeName="cy" values="390;360;390" dur="3.8s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.6;0.15;0.6" dur="3.8s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="680" cy="380" r="1.5" filter="url(#softGlow)">
+      <animate attributeName="cy" values="380;350;380" dur="4.2s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.7;0.2;0.7" dur="4.2s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+</svg>
