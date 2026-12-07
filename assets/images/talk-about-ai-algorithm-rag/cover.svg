@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1200" y2="630" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0a0e27"/>
+      <stop offset="50%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#0d1230"/>
+    </linearGradient>
+    
+    <linearGradient id="ragGrad" x1="0" y1="0" x2="600" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#60a5fa"/>
+      <stop offset="33%" stop-color="#a78bfa"/>
+      <stop offset="66%" stop-color="#34d399"/>
+      <stop offset="100%" stop-color="#f472b6"/>
+    </linearGradient>
+    
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="12" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    
+    <filter id="glowSoft">
+      <feGaussianBlur stdDeviation="5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    
+    <pattern id="dots" x="0" y="0" width="40" height="40" patternUnits="userSpaceOnUse">
+      <circle cx="20" cy="20" r="1.5" fill="#ffffff" opacity="0.04"/>
+    </pattern>
+    
+    <pattern id="grid" x="0" y="0" width="60" height="60" patternUnits="userSpaceOnUse">
+      <path d="M 60 0 L 0 0 0 60" fill="none" stroke="#ffffff" stroke-width="0.5" opacity="0.03"/>
+    </pattern>
+  </defs>
+
+  <!-- 背景 -->
+  <rect width="1200" height="630" fill="url(#bgGrad)"/>
+  <rect width="1200" height="630" fill="url(#grid)"/>
+  <rect width="1200" height="630" fill="url(#dots)"/>
+  
+  <!-- 黑客代码背景层（左侧） -->
+  <g opacity="0.35" font-family="'Courier New', monospace" font-size="13" fill="#34d399">
+    <text x="30" y="40">def rag_query(query: str):</text>
+    <text x="30" y="62">    embed = embedder.encode(query)</text>
+    <text x="30" y="84">    results = vector_db.search(embed)</text>
+    <text x="30" y="106">    context = build_context(results)</text>
+    <text x="30" y="128">    return llm.generate(query, context)</text>
+    <text x="30" y="162" fill="#60a5fa"># Retrieval-Augmented Generation</text>
+    <text x="30" y="184" fill="#a78bfa">class RAGPipeline:</text>
+    <text x="30" y="206" fill="#a78bfa">    def __init__(self):</text>
+    <text x="30" y="228" fill="#94a3b8">        self.retriever = Retriever()</text>
+    <text x="30" y="250" fill="#94a3b8">        self.generator = Generator()</text>
+    <text x="30" y="272" fill="#94a3b8">        self.embedder = Embedder()</text>
+    <text x="30" y="306" fill="#f472b6"># 检索增强生成核心流程</text>
+    <text x="30" y="328" fill="#34d399">query = "What is RAG?"</text>
+    <text x="30" y="350" fill="#34d399">docs = retriever.search(query)</text>
+    <text x="30" y="372" fill="#34d399">answer = generator.run(docs)</text>
+    <text x="30" y="406" fill="#64748b"># RAG improves LLM accuracy</text>
+    <text x="30" y="428" fill="#64748b"># by grounding in external knowledge</text>
+  </g>
+  
+  <!-- 黑客代码背景层（右侧） -->
+  <g opacity="0.3" font-family="'Courier New', monospace" font-size="13" fill="#60a5fa" text-anchor="end">
+    <text x="1170" y="40">import torch</text>
+    <text x="1170" y="62">from transformers import AutoModel</text>
+    <text x="1170" y="84">from langchain.vectorstores import FAISS</text>
+    <text x="1170" y="106">from langchain.embeddings import OpenAIEmbeddings</text>
+    <text x="1170" y="128">from langchain.llms import OpenAI</text>
+    <text x="1170" y="162">def main():</text>
+    <text x="1170" y="184">    embedding = OpenAIEmbeddings()</text>
+    <text x="1170" y="206">    db = FAISS.from_documents(docs, embedding)</text>
+    <text x="1170" y="228">    retriever = db.as_retriever()</text>
+    <text x="1170" y="250">    qa = RetrievalQA.from_chain_type(</text>
+    <text x="1170" y="272">        llm=OpenAI(), chain_type="stuff",</text>
+    <text x="1170" y="294">        retriever=retriever)</text>
+    <text x="1170" y="316">    return qa.run("What is RAG?")</text>
+  </g>
+
+  <!-- 左右两侧渐隐遮罩，让中间更聚焦 -->
+  <rect x="0" y="0" width="200" height="630" fill="url(#bgGrad)" opacity="0.6"/>
+  <rect x="1000" y="0" width="200" height="630" fill="url(#bgGrad)" opacity="0.6"/>
+
+  <!-- 光晕 -->
+  <circle cx="300" cy="200" r="250" fill="#3b82f6" opacity="0.07"/>
+  <circle cx="900" cy="400" r="280" fill="#8b5cf6" opacity="0.05"/>
+  <circle cx="600" cy="315" r="320" fill="#ec4899" opacity="0.03"/>
+
+  <!-- 顶部小标签 -->
+  <rect x="530" y="100" width="140" height="32" rx="16" fill="#1e293b" stroke="#334155" stroke-width="1" opacity="0.8"/>
+  <text x="600" y="121" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#94a3b8" letter-spacing="3">AI 算法概念</text>
+
+  <!-- 核心大标题 RAG -->
+  <text x="600" y="330" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="220" font-weight="bold" fill="url(#ragGrad)" filter="url(#glow)" letter-spacing="40">RAG</text>
+  
+  <!-- 标题下方的装饰线 -->
+  <line x1="320" y1="365" x2="880" y2="365" stroke="#334155" stroke-width="1"/>
+  <circle cx="600" cy="365" r="5" fill="#60a5fa" filter="url(#glow)"/>
+  <circle cx="320" cy="365" r="2.5" fill="#60a5fa" opacity="0.5"/>
+  <circle cx="880" cy="365" r="2.5" fill="#f472b6" opacity="0.5"/>
+
+  <!-- 中文标题 -->
+  <text x="600" y="430" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="48" font-weight="bold" fill="#ffffff" filter="url(#glowSoft)">检索增强生成</text>
+
+  <!-- 英文副标题 -->
+  <text x="600" y="478" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="22" fill="#94a3b8" letter-spacing="8">RETRIEVAL-AUGMENTED GENERATION</text>
+
+  <!-- 左右装饰点 -->
+  <circle cx="80" cy="315" r="3" fill="#60a5fa" opacity="0.4"/>
+  <circle cx="1120" cy="315" r="3" fill="#f472b6" opacity="0.4"/>
+  
+  <!-- 底部装饰线 -->
+  <rect x="0" y="610" width="1200" height="20" fill="#0a0e27" opacity="0.8"/>
+  <text x="600" y="624" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#475569" letter-spacing="3">AI ALGORITHM · RETRIEVAL AUGMENTED GENERATION</text>
+</svg>

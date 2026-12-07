@@ -12,7 +12,6 @@ import html
 import json
 import re
 import shutil
-import sys
 from datetime import datetime
 from pathlib import Path
 
@@ -76,7 +75,7 @@ ANALYTICS = CONFIG["analytics"]
 FEEDBACK = CONFIG["feedback"]
 COMMENTS = CONFIG["comments"]
 
-MD_EXTENSIONS = ["fenced_code", "tables", "toc", "attr_list", "sane_lists", "def_list", "codehilite"]
+MD_EXTENSIONS = ["fenced_code", "tables", "toc", "attr_list", "sane_lists", "def_list", "codehilite", "footnotes", "abbr"]
 
 
 def render_markdown(body):
