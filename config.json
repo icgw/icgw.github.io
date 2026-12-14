@@ -1,13 +1,14 @@
 {
   "site": {
+    "page_title": "博客",
     "title": "橙果微视界",
     "subtitle": "记录思考，分享成长",
     "author": "陈国威",
-    "description": "一个用 Markdown 写作的个人博客，记录学习、思考与生活。",
+    "description": "记录学习、思考与生活的个人博客。",
     "url": "https://icgw.github.io",
     "base": "",
     "language": "zh-CN",
-    "posts_per_page": 20,
+    "posts_per_page": 5,
     "background": "/assets/images/hb-mn.svg"
   },
   "comments": {

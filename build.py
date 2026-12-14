@@ -356,7 +356,7 @@ def build():
         )
         if page_idx == 1:
             (PUBLIC_DIR / "index.html").write_text(
-                wrap_layout(index_content, SITE["title"], SITE["description"], "home", path="/"),
+                wrap_layout(index_content, SITE["page_title"], SITE["description"], "home", path="/"),
                 encoding="utf-8",
             )
         else:
