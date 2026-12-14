@@ -38,7 +38,7 @@ DEFAULTS = {
         "background": "",
     },
     "analytics": {
-        "busuanzi": True,
+        "vercount": True,
     },
     "feedback": {
         "enabled": False,
@@ -417,8 +417,8 @@ def build():
         else:
             og_image = ""
         page_views = (
-            '<span class="post-views">阅读 <span id="busuanzi_value_page_pv"></span></span>'
-            if ANALYTICS.get("busuanzi") else ""
+            '<span class="post-views">阅读 <span id="vercount_value_page_pv"></span></span>'
+            if ANALYTICS.get("vercount") else ""
         )
         updated_html = (
             f'<span class="post-updated">更新于 {format_date(post["updated"])}</span>'
@@ -588,14 +588,14 @@ def wrap_layout(content, page_title, description, active, path="/", og_type="web
             ":root[data-theme=dark]{--bg-img-veil:rgba(8,12,24,.82)}"
             "@media (prefers-color-scheme:dark){:root:not([data-theme]){--bg-img-veil:rgba(8,12,24,.82)}}</style>"
         )
-    busuanzi_on = ANALYTICS.get("busuanzi", False)
-    busuanzi_site = (
-        '<span class="site-stats">本站总访问 <span id="busuanzi_value_site_pv"></span> 次 · 访客 <span id="busuanzi_value_site_uv"></span> 人</span>'
-        if busuanzi_on else ""
+    vercount_on = ANALYTICS.get("vercount", False)
+    vercount_site = (
+        '<span class="site-stats">本站总访问 <span id="vercount_value_site_pv"></span> 次 · 访客 <span id="vercount_value_site_uv"></span> 人</span>'
+        if vercount_on else ""
     )
-    busuanzi_script = (
-        '<script async src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>'
-        if busuanzi_on else ""
+    vercount_script = (
+        '<script defer src="https://events.vercount.one/js"></script>'
+        if vercount_on else ""
     )
     return render_template(
         "base.html",
@@ -616,8 +616,8 @@ def wrap_layout(content, page_title, description, active, path="/", og_type="web
         NAV_CATEGORIES='class="active"' if active == "categories" else "",
         NAV_RECORD='class="active"' if active in ("todo", "calendar") else "",
         BACKGROUND_STYLE=background_style,
-        BUSUANZI_SITE=busuanzi_site,
-        BUSUANZI_SCRIPT=busuanzi_script,
+        VERCOUNT_SITE=vercount_site,
+        VERCOUNT_SCRIPT=vercount_script,
         PAGE_CONTENT=content,
     )
 
