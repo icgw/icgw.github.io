@@ -296,6 +296,9 @@ def build():
         shutil.rmtree(PUBLIC_DIR)
     PUBLIC_DIR.mkdir(parents=True)
 
+    # 复制 Vercount 验证文件
+    shutil.copytree(ROOT / ".well-known", PUBLIC_DIR / ".well-known")
+
     # 复制静态资源
     if ASSETS_DIR.exists():
         shutil.copytree(ASSETS_DIR, PUBLIC_DIR / "assets")
