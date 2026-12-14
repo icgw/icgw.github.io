@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <marker id="arrow" markerWidth="7" markerHeight="5" refX="7" refY="2.5" orient="auto">
+      <polygon points="0 0, 7 2.5, 0 5" fill="#4a5568"/>
+    </marker>
+    <marker id="arrow-blue" markerWidth="7" markerHeight="5" refX="7" refY="2.5" orient="auto">
+      <polygon points="0 0, 7 2.5, 0 5" fill="#2b6cb0"/>
+    </marker>
+    <linearGradient id="encGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#63b3ed"/>
+      <stop offset="100%" stop-color="#3182ce"/>
+    </linearGradient>
+    <linearGradient id="decGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f6ad55"/>
+      <stop offset="100%" stop-color="#dd6b20"/>
+    </linearGradient>
+    <linearGradient id="inGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e2e8f0"/>
+      <stop offset="100%" stop-color="#cbd5e0"/>
+    </linearGradient>
+    <linearGradient id="outGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#68d391"/>
+      <stop offset="100%" stop-color="#38a169"/>
+    </linearGradient>
+    <filter id="shadow" x="-6%" y="-6%" width="112%" height="112%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#00000025"/>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="630" fill="#f7fafc"/>
+
+  <text x="600" y="72" font-family="'Segoe UI', Arial, sans-serif" font-size="26" font-weight="700" text-anchor="middle" fill="#1a202c">Encoder-Decoder Transformer</text>
+
+  <!-- 源输入 -->
+  <rect x="60" y="250" width="160" height="130" rx="16" fill="url(#inGrad)" stroke="#718096" stroke-width="2" filter="url(#shadow)"/>
+  <text x="140" y="300" font-family="'Segoe UI', Arial, sans-serif" font-size="17" font-weight="700" text-anchor="middle" fill="#2d3748">源序列</text>
+  <text x="140" y="328" font-family="'Segoe UI', Arial, sans-serif" font-size="12" text-anchor="middle" fill="#4a5568">input_ids</text>
+  <text x="140" y="350" font-family="'Segoe UI', Arial, sans-serif" font-size="12" text-anchor="middle" fill="#4a5568">[B, L_src]</text>
+
+  <line x1="220" y1="315" x2="300" y2="315" stroke="#4a5568" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <!-- Encoder -->
+  <rect x="310" y="200" width="220" height="230" rx="20" fill="url(#encGrad)" stroke="#2b6cb0" stroke-width="2.5" filter="url(#shadow)"/>
+  <text x="420" y="260" font-family="'Segoe UI', Arial, sans-serif" font-size="24" font-weight="700" text-anchor="middle" fill="#ffffff">Encoder</text>
+  <text x="420" y="292" font-family="'Segoe UI', Arial, sans-serif" font-size="13" text-anchor="middle" fill="#ebf8ff">理解源序列</text>
+  <text x="420" y="316" font-family="'Segoe UI', Arial, sans-serif" font-size="13" text-anchor="middle" fill="#ebf8ff">双向自注意力</text>
+  <text x="420" y="340" font-family="'Segoe UI', Arial, sans-serif" font-size="13" text-anchor="middle" fill="#ebf8ff">N 层堆叠</text>
+
+  <!-- Encoder -> memory -> Decoder -->
+  <path d="M 420 200 L 420 120 L 810 120 L 810 160" fill="none" stroke="#2b6cb0" stroke-width="3.5" marker-end="url(#arrow-blue)"/>
+  <rect x="560" y="105" width="112" height="30" rx="8" fill="#ebf8ff" stroke="#2b6cb0" stroke-width="1.5"/>
+  <text x="616" y="125" font-family="'Segoe UI', Arial, sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#2b6cb0">memory</text>
+
+  <!-- 目标输入 -->
+  <rect x="60" y="430" width="160" height="130" rx="16" fill="url(#inGrad)" stroke="#718096" stroke-width="2" filter="url(#shadow)"/>
+  <text x="140" y="480" font-family="'Segoe UI', Arial, sans-serif" font-size="17" font-weight="700" text-anchor="middle" fill="#2d3748">目标序列</text>
+  <text x="140" y="508" font-family="'Segoe UI', Arial, sans-serif" font-size="12" text-anchor="middle" fill="#4a5568">tgt_ids（右移）</text>
+  <text x="140" y="530" font-family="'Segoe UI', Arial, sans-serif" font-size="12" text-anchor="middle" fill="#4a5568">[B, L_tgt]</text>
+
+  <path d="M 220 495 L 690 495 L 690 390" fill="none" stroke="#4a5568" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <!-- Decoder -->
+  <rect x="700" y="160" width="220" height="270" rx="20" fill="url(#decGrad)" stroke="#c05621" stroke-width="2.5" filter="url(#shadow)"/>
+  <text x="810" y="215" font-family="'Segoe UI', Arial, sans-serif" font-size="24" font-weight="700" text-anchor="middle" fill="#ffffff">Decoder</text>
+  <text x="810" y="247" font-family="'Segoe UI', Arial, sans-serif" font-size="13" text-anchor="middle" fill="#fffaf0">生成目标序列</text>
+  <text x="810" y="271" font-family="'Segoe UI', Arial, sans-serif" font-size="13" text-anchor="middle" fill="#fffaf0">掩码自注意力</text>
+  <text x="810" y="295" font-family="'Segoe UI', Arial, sans-serif" font-size="13" text-anchor="middle" fill="#fffaf0">+ 交叉注意力</text>
+  <text x="810" y="319" font-family="'Segoe UI', Arial, sans-serif" font-size="13" text-anchor="middle" fill="#fffaf0">N 层堆叠</text>
+
+  <line x1="920" y1="315" x2="1000" y2="315" stroke="#4a5568" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <!-- 输出 -->
+  <rect x="1010" y="250" width="150" height="130" rx="16" fill="url(#outGrad)" stroke="#276749" stroke-width="2" filter="url(#shadow)"/>
+  <text x="1085" y="295" font-family="'Segoe UI', Arial, sans-serif" font-size="17" font-weight="700" text-anchor="middle" fill="#ffffff">输出</text>
+  <text x="1085" y="322" font-family="'Segoe UI', Arial, sans-serif" font-size="12" text-anchor="middle" fill="#f0fff4">logits</text>
+  <text x="1085" y="344" font-family="'Segoe UI', Arial, sans-serif" font-size="12" text-anchor="middle" fill="#f0fff4">[B, L_tgt, V]</text>
+  <text x="1085" y="366" font-family="'Segoe UI', Arial, sans-serif" font-size="11" text-anchor="middle" fill="#c6f6d5">下一个 token 分布</text>
+
+  <text x="600" y="590" font-family="'Segoe UI', Arial, sans-serif" font-size="13" text-anchor="middle" fill="#718096">Encoder 双向理解源序列 → memory → Decoder 单向生成，交叉注意力查询 memory</text>
+</svg>
