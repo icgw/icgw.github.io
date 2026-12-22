@@ -1,0 +1,201 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <!-- 背景渐变 -->
+    <radialGradient id="bgGrad" cx="50%" cy="50%" r="60%">
+      <stop offset="0%" stop-color="#1a1a2e"/>
+      <stop offset="100%" stop-color="#0a0a15"/>
+    </radialGradient>
+
+    <!-- 眼睛巩膜渐变 -->
+    <radialGradient id="scleraGrad" cx="50%" cy="45%" r="50%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="70%" stop-color="#e8e0d8"/>
+      <stop offset="100%" stop-color="#c8beb4"/>
+    </radialGradient>
+
+    <!-- 虹膜渐变 -->
+    <radialGradient id="irisGrad" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#5b8c5a"/>
+      <stop offset="40%" stop-color="#3a6b3a"/>
+      <stop offset="70%" stop-color="#2a5a2a"/>
+      <stop offset="100%" stop-color="#1a3a1a"/>
+    </radialGradient>
+
+    <!-- 瞳孔渐变 -->
+    <radialGradient id="pupilGrad" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#1a1a1a"/>
+      <stop offset="100%" stop-color="#000000"/>
+    </radialGradient>
+
+    <!-- 钉子金属渐变 -->
+    <linearGradient id="nailGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#8a8a8a"/>
+      <stop offset="25%" stop-color="#d0d0d0"/>
+      <stop offset="50%" stop-color="#f0f0f0"/>
+      <stop offset="75%" stop-color="#b0b0b0"/>
+      <stop offset="100%" stop-color="#707070"/>
+    </linearGradient>
+
+    <!-- 钉子头部渐变 -->
+    <radialGradient id="nailHeadGrad" cx="40%" cy="35%" r="60%">
+      <stop offset="0%" stop-color="#f5f5f5"/>
+      <stop offset="50%" stop-color="#c0c0c0"/>
+      <stop offset="100%" stop-color="#606060"/>
+    </radialGradient>
+
+    <!-- 钉子阴影 -->
+    <filter id="nailShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="4" dy="4" stdDeviation="6" flood-color="#000000" flood-opacity="0.7"/>
+    </filter>
+
+    <!-- 眼睛阴影 -->
+    <filter id="eyeShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="0" stdDeviation="25" flood-color="#000000" flood-opacity="0.6"/>
+    </filter>
+
+    <!-- 血迹滤镜 -->
+    <filter id="bloodBlur" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="3"/>
+    </filter>
+
+    <!-- 靶心环 -->
+    <radialGradient id="targetGrad" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#cc0000"/>
+      <stop offset="30%" stop-color="#cc0000"/>
+      <stop offset="30%" stop-color="#ffffff"/>
+      <stop offset="55%" stop-color="#ffffff"/>
+      <stop offset="55%" stop-color="#cc0000"/>
+      <stop offset="75%" stop-color="#cc0000"/>
+      <stop offset="75%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#ffffff"/>
+    </radialGradient>
+  </defs>
+
+  <!-- 背景 -->
+  <rect width="1200" height="630" fill="url(#bgGrad)"/>
+
+  <!-- 暗角效果 -->
+  <radialGradient id="vignette" cx="50%" cy="50%" r="55%">
+    <stop offset="60%" stop-color="transparent"/>
+    <stop offset="100%" stop-color="#000000" stop-opacity="0.6"/>
+  </radialGradient>
+  <rect width="1200" height="630" fill="url(#vignette)"/>
+
+  <!-- 靶子同心圆（在眼睛后面，淡淡的） -->
+  <g opacity="0.15">
+    <circle cx="600" cy="315" r="280" fill="none" stroke="#cc0000" stroke-width="3"/>
+    <circle cx="600" cy="315" r="240" fill="none" stroke="#cc0000" stroke-width="2"/>
+    <circle cx="600" cy="315" r="200" fill="none" stroke="#cc0000" stroke-width="2"/>
+    <circle cx="600" cy="315" r="160" fill="none" stroke="#cc0000" stroke-width="2"/>
+    <circle cx="600" cy="315" r="120" fill="none" stroke="#cc0000" stroke-width="2"/>
+  </g>
+
+  <!-- 眼睛轮廓 -->
+  <g filter="url(#eyeShadow)">
+    <!-- 巩膜（眼白） -->
+    <path d="M 320 315 Q 420 180 600 170 Q 780 180 880 315 Q 780 450 600 460 Q 420 450 320 315 Z"
+          fill="url(#scleraGrad)" stroke="#8a7a6a" stroke-width="3"/>
+
+    <!-- 血管纹理 -->
+    <g stroke="#cc3333" stroke-width="1.2" fill="none" opacity="0.4">
+      <path d="M 340 300 Q 370 310 390 305 Q 410 300 420 315"/>
+      <path d="M 350 330 Q 380 335 395 325 Q 415 320 430 340"/>
+      <path d="M 860 300 Q 830 310 810 305 Q 790 300 780 315"/>
+      <path d="M 850 330 Q 820 335 805 325 Q 785 320 770 340"/>
+      <path d="M 380 360 Q 410 355 425 365"/>
+      <path d="M 820 360 Q 790 355 775 365"/>
+    </g>
+
+    <!-- 虹膜 -->
+    <circle cx="600" cy="315" r="105" fill="url(#irisGrad)"/>
+
+    <!-- 虹膜纹理 -->
+    <g stroke="#4a7a4a" stroke-width="0.8" opacity="0.5">
+      <line x1="600" y1="210" x2="600" y2="240"/>
+      <line x1="600" y1="390" x2="600" y2="420"/>
+      <line x1="495" y1="315" x2="525" y2="315"/>
+      <line x1="675" y1="315" x2="705" y2="315"/>
+      <line x1="530" y1="250" x2="550" y2="270"/>
+      <line x1="670" y1="250" x2="650" y2="270"/>
+      <line x1="530" y1="380" x2="550" y2="360"/>
+      <line x1="670" y1="380" x2="650" y2="360"/>
+      <line x1="520" y1="290" x2="545" y2="300"/>
+      <line x1="680" y1="290" x2="655" y2="300"/>
+      <line x1="520" y1="340" x2="545" y2="330"/>
+      <line x1="680" y1="340" x2="655" y2="330"/>
+    </g>
+
+    <!-- 瞳孔 -->
+    <circle cx="600" cy="315" r="48" fill="url(#pupilGrad)"/>
+
+    <!-- 瞳孔高光 -->
+    <ellipse cx="585" cy="298" rx="14" ry="10" fill="white" opacity="0.6"/>
+    <ellipse cx="575" cy="292" rx="6" ry="4" fill="white" opacity="0.8"/>
+  </g>
+
+  <!-- 靶心标记（在眼睛上的红色环，表示目标） -->
+  <g opacity="0.35">
+    <circle cx="600" cy="315" r="48" fill="none" stroke="#ff0000" stroke-width="3"/>
+    <circle cx="600" cy="315" r="85" fill="none" stroke="#ff0000" stroke-width="2" stroke-dasharray="8 6"/>
+  </g>
+
+  <!-- 血迹（从钉子处向下流） -->
+  <g filter="url(#bloodBlur)">
+    <!-- 主血迹 -->
+    <path d="M 600 315 Q 605 340 602 360 Q 598 380 600 400 Q 604 430 598 460 Q 595 490 600 520"
+          stroke="#8b0000" stroke-width="6" fill="none" opacity="0.8"/>
+    <path d="M 600 315 Q 610 345 608 370 Q 604 400 610 430 Q 615 460 608 500"
+          stroke="#cc0000" stroke-width="3" fill="none" opacity="0.6"/>
+
+    <!-- 滴落 -->
+    <ellipse cx="598" cy="525" rx="4" ry="6" fill="#8b0000" opacity="0.7"/>
+    <ellipse cx="610" cy="505" rx="3" ry="5" fill="#cc0000" opacity="0.5"/>
+
+    <!-- 飞溅 -->
+    <circle cx="620" cy="350" r="3" fill="#cc0000" opacity="0.5"/>
+    <circle cx="615" cy="380" r="2" fill="#8b0000" opacity="0.4"/>
+    <circle cx="585" cy="360" r="2.5" fill="#cc0000" opacity="0.4"/>
+  </g>
+
+  <!-- 钉子 -->
+  <g filter="url(#nailShadow)">
+    <!-- 钉身 -->
+    <polygon points="596,80 604,80 603,310 597,310" fill="url(#nailGrad)"/>
+
+    <!-- 钉身高光 -->
+    <polygon points="598,80 600,80 599,310 598,310" fill="white" opacity="0.15"/>
+
+    <!-- 钉尖（穿透瞳孔） -->
+    <polygon points="597,310 603,310 600,340" fill="#909090"/>
+    <polygon points="598,310 600,310 599,335" fill="#d0d0d0" opacity="0.5"/>
+
+    <!-- 钉头 -->
+    <ellipse cx="600" cy="78" rx="28" ry="12" fill="url(#nailHeadGrad)" stroke="#555" stroke-width="1.5"/>
+    <ellipse cx="600" cy="75" rx="22" ry="8" fill="#e0e0e0" opacity="0.4"/>
+    <ellipse cx="594" cy="73" rx="8" ry="4" fill="white" opacity="0.5"/>
+
+    <!-- 钉头侧面 -->
+    <path d="M 572 78 Q 572 92 600 95 Q 628 92 628 78" fill="none" stroke="#666" stroke-width="2"/>
+
+    <!-- 钉孔周围的裂纹 -->
+    <g stroke="#4a3a2a" stroke-width="1.5" fill="none" opacity="0.6">
+      <path d="M 600 315 L 615 335"/>
+      <path d="M 600 315 L 585 335"/>
+      <path d="M 600 315 L 620 310"/>
+      <path d="M 600 315 L 580 310"/>
+      <path d="M 600 315 L 605 340"/>
+    </g>
+  </g>
+
+  <!-- 钉孔周围的暗影 -->
+  <circle cx="600" cy="315" r="8" fill="#000000" opacity="0.5"/>
+  <circle cx="600" cy="315" r="4" fill="#000000" opacity="0.8"/>
+
+  <!-- 装饰性十字准星线条 -->
+  <g stroke="#cc0000" stroke-width="1.5" opacity="0.2">
+    <line x1="600" y1="100" x2="600" y2="200"/>
+    <line x1="600" y1="430" x2="600" y2="550"/>
+    <line x1="400" y1="315" x2="480" y2="315"/>
+    <line x1="720" y1="315" x2="800" y2="315"/>
+  </g>
+</svg>
