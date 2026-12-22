@@ -6,6 +6,7 @@ updated: 2026-12-08
 tags: [AI算法]
 cover: /assets/images/talk-about-ai-algorithm-rag/cover.svg
 summary: 本文将从程序员的视角来简单聊聊 RAG，从“是什么、为什么、怎么做”三部分展开。
+sticky: true
 ---
 [TOC]
 

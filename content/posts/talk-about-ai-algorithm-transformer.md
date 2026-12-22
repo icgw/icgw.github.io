@@ -4,7 +4,8 @@ date: 2026-12-14
 category: 学习
 tags: [AI算法]
 cover: /assets/images/talk-about-ai-algorithm-transformer/cover.svg
-summary: 本文将从程序员的视角来简单聊聊 Transformer，首先浅谈 Transformer 提出的最具革新性的内容，再谈其中的 Encoder-Decoder 架构，最后谈谈我的一些个人体会。
+summary: 本文将从程序员的视角来简单聊聊 Transformer，首先谈其特色内容，再谈其架构，最后谈谈我的个人体会。
+sticky: true
 ---
 [TOC]
 
